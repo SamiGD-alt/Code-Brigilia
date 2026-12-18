@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Générateur de QR codes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1 class="noprint">Générateur de QR codes</h1>
+<p class="sub noprint"></p>
+
+<div class="panel noprint">
+  <div id="list"></div>
+  <button id="add" class="add" type="button" title="Nouveau QR code" aria-label="Nouveau QR code"><span class="icon" style="background:none;color:inherit;width:auto;height:auto">＋</span> Nouveau QR code</button>
+  <div class="opts">
+    <div><label for="size">Taille (px)</label><input id="size" type="number" min="100" max="1000" step="50" value="300"></div>
+    <div><label for="ecl">Correction d’erreur</label>
+      <select id="ecl"><option value="L">Faible (L)</option><option value="M" selected>Moyenne (M)</option><option value="Q">Haute (Q)</option><option value="H">Maximale (H)</option></select></div>
+    <div><label for="fg">Couleur du code</label><input id="fg" type="color" value="#000000"></div>
+    <div><label for="bg">Fond</label><input id="bg" type="color" value="#ffffff"></div>
+    <div><label for="cols">Colonnes (mode Carte)</label>
+      <select id="cols"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
+    <div><label for="cs">Taille du texte</label>
+      <select id="cs"><option value="10" selected>Petit</option><option value="12">Moyen</option><option value="16">Grand</option><option value="22">Très grand</option><option value="30">Immense</option></select></div>
+    <div><label for="tc">Couleur du texte</label><input id="tc" type="color" value="#000000"></div>
+    <div><label for="lay">Mise en page</label><select id="lay"><option value="label" selected>Étiquette (QR à gauche)</option><option value="card">Carte (QR en haut)</option></select></div>
+    <div><label for="lw">Largeur étiquette (mm)</label><input id="lw" type="number" min="20" max="200" step="1" value="100"></div>
+    <div><label for="lh">Hauteur étiquette (mm)</label><input id="lh" type="number" min="15" max="200" step="1" value="30"></div>
+    <div><label for="f1">1re ligne (n° de table)</label><select id="f1"><option value="1">Normale</option><option value="1.4" selected>Grande</option><option value="1.8">Très grande</option></select></div>
+  </div>
+  <div class="row"><input id="cap" type="checkbox" checked><label for="cap">Afficher le texte sous chaque QR code</label></div>
+  <div class="row"><input id="bold" type="checkbox" checked><label for="bold">Texte en gras</label></div>
+  <button id="prt" type="button">Imprimer (A4)</button>
+  <p class="hint">Pour imprimer : réglez le nombre de colonnes, cliquez sur « Imprimer », puis choisissez le format A4 et l’échelle 100 %. Si le bouton ne réagit pas, utilisez Ctrl+P. Pour enregistrer un QR code seul : clic droit sur l’image puis « Enregistrer l’image sous » (ou appui long sur mobile).</p>
+</div>
+
+<div id="out" class="grid"></div>
+<p id="msg" class="err"></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
